@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width,initial-scale=1" name="viewport">
+    <title>Milk outside a bag of milk outside a bag of milk</title>
+    <style>
+        @font-face {
+            font-family: '122';
+            src: url(resources/UI/122.ttf) format('truetype');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            margin: 0; padding: 0;
+            height: 100%; width: 100%;
+            overflow: hidden;
+            background-color: #000;
+        }
+
+        img.layer {
+            width: 100%; height: 100%;
+            position: absolute; top: 0; left: 0;
+            object-fit: cover;
+            image-rendering: pixelated;
+            transition: opacity 2s ease;
+            pointer-events: none;
+        }
+
+        #skybox, img.skybox-clone {
+            width: 106%; height: 106%;
+            top: -3%; left: -3%;
+            transition: opacity 2s ease;
+        }
+
+        #playerBox {
+            position: absolute;
+            top: 28vh; left: 38vw; width: 57vw;
+            z-index: 12;
+            font-family: '122'; font-size: 1.6vw; color: #ab3232;
+            display: flex; align-items: center; justify-content: center;
+            padding: 1vw 1.5vw;
+            user-select: none;
+            transition: opacity 0.3s ease; opacity: 0; pointer-events: none;
+            background-image: url(resources/UI/choice_hover_background.png);
+            background-size: 100% 100%; image-rendering: pixelated;
+            aspect-ratio: 1360 / 152;
+        }
+
+        #charBox {
+            position: absolute;
+            top: 68vh; left: 39vw; width: 55vw; height: 26vh;
+            z-index: 12;
+            font-family: '122'; font-size: 1.6vw; color: #ab3232;
+            padding: 0.8vw 1.2vw;
+            user-select: none;
+            transition: opacity 0.3s ease; opacity: 0; pointer-events: none;
+        }
+
+        #choiceMenu {
+            position: absolute;
+            top: 15vh; left: 38vw; width: 57vw;
+            z-index: 12;
+            display: flex; flex-direction: column; gap: 1.2vh;
+            pointer-events: none; opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .choice-btn {
+            font-family: '122'; font-size: 1.6vw; color: #ab3232;
+            padding: 1vw 1.5vw;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            cursor: pointer; pointer-events: none;
+            border: none; background-color: transparent;
+            background-image: url(resources/UI/choice_idle_background.png);
+            background-size: 100% 100%; image-rendering: pixelated;
+            transition: opacity 0.15s;
+            aspect-ratio: 1360 / 152;
+        }
+
+        .choice-btn:hover:not(.disabled) {
+            background-image: url(resources/UI/choice_hover_background.png);
+        }
+
+        .choice-btn.disabled { opacity: 0.35; cursor: default; }
+
+        #screenClick {
+            position: absolute; top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 20; cursor: pointer; display: none;
+        }
+
+        #radio1, #radio2, #radio3, #bed1, #laptop1 {
+            position: absolute; z-index: 10;
+            image-rendering: pixelated;
+            z-index: 1;
+            pointer-events: auto; cursor: pointer;
+            transition: opacity 0.15s ease; opacity: 0;
+        }
+
+        #laptopClock {
+            position: absolute;
+            z-index: 1;
+            font-family: '122';
+            color: #ab3232;
+            pointer-events: none;
+            user-select: none;
+            image-rendering: pixelated;
+            white-space: nowrap;
+        }
+
+        #bigClock {
+            position: absolute;
+            top: 50%; left: 63%;
+            transform: translate(-50%, -50%);
+            z-index: 8;
+            font-family: '122';
+            font-size: 6vw;
+            color: #ab3232;
+            pointer-events: none;
+            user-select: none;
+            image-rendering: pixelated;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.1s ease;
+        }
+
+        #clickZone {
+            width: 28vw; height: 50vh;
+            z-index: 0; position: absolute;
+            top: 3vh; left: 3vw; cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <audio id="ambienceAudio" src="resources/backgroundAmbience/milk4.mp3" loop></audio>
+    <audio id="talkAudio" src="resources/character/characterVoiceLoop/talk.ogg" loop></audio>
+    <audio id="talkSobAudio" src="resources/character/characterVoiceLoop/talkSob.ogg" loop></audio>
+    <audio id="playerSfx" src="resources/backgroundAmbience/sounds/fx3.mp3"></audio>
+
+    <img class="layer" src="resources/skybox/1.png" style="z-index:0" id="skybox">
+    <img class="layer" src="resources/character/characterSprites/standing/bg.png" style="z-index:1" id="roomBg">
+    <img class="layer" src="resources/character/characterSprites/standing/arms_down/neutral/neutral_1.png" style="z-index:2" id="charBody">
+    <img class="layer" src="resources/character/characterSprites/standing/arms_down/neutral/neutral_1_eyes_open.png" style="z-index:3" id="charEyes">
+    <img class="layer" src="resources/character/characterSprites/standing/arms_down/neutral/neutral_mouth_closed.png" style="z-index:4" id="charMouth">
+    <img class="layer" src="resources/UI/overlay.png" style="z-index:5;opacity:0" id="overlayImg">
+
+    <img id="radio1" src="resources/objects/radio1_hover.png" alt="">
+    <img id="radio2" src="resources/objects/radio2_hover.png" alt="">
+    <img id="radio3" src="resources/objects/radio3_hover.png" alt="">
+    <img id="bed1" src="resources/objects/bed_hover.png" alt="">
+    <img id="laptop1" src="resources/objects/laptop_hover.png" alt="">
+    <div id="laptopClock"></div>
+    <div id="bigClock"></div>
+
+    <div id="playerBox"></div>
+    <div id="charBox"></div>
+    <div id="choiceMenu"></div>
+    <div id="screenClick"></div>
+    <div id="clickZone"></div>
+
+    <script>
+        const skybox        = document.getElementById("skybox");
+        const charBody      = document.getElementById("charBody");
+        const charEyes      = document.getElementById("charEyes");
+        const charMouth     = document.getElementById("charMouth");
+        const overlayImg    = document.getElementById("overlayImg");
+        const clickZone     = document.getElementById("clickZone");
+        const screenClick   = document.getElementById("screenClick");
+        const talkAudio     = document.getElementById("talkAudio");
+        const talkSobAudio  = document.getElementById("talkSobAudio");
+        const ambienceAudio = document.getElementById("ambienceAudio");
+        const playerBox     = document.getElementById("playerBox");
+        const charBox       = document.getElementById("charBox");
+        const choiceMenu    = document.getElementById("choiceMenu");
+        const radio1        = document.getElementById("radio1");
+        const radio2        = document.getElementById("radio2");
+        const radio3        = document.getElementById("radio3");
+        const bed1          = document.getElementById("bed1");
+        const laptop1       = document.getElementById("laptop1");
+        const laptopClock   = document.getElementById("laptopClock");
+        const bigClock      = document.getElementById("bigClock");
+        const playerSfx     = document.getElementById("playerSfx");
+    </script>
+
+    <script>
+        document.addEventListener("click", () => {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+        }, { once: true });
+    </script>
+    <script src="dialog.js"></script>
+    <script src="moods.js"></script>
+    <script src="engine.js"></script>
+    <script src="world.js"></script>
+    <script>
+        setMood("neutral");
+    </script>
+</body>
+</html>
