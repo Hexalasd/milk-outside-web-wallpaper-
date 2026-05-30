@@ -137,7 +137,16 @@ window.addEventListener("resize", positionBed);
 
 bed1.addEventListener("mouseenter", () => { bed1.style.opacity = 1; });
 bed1.addEventListener("mouseleave", () => { bed1.style.opacity = 0; });
-// bed1 click — not implemented yet
+bed1.addEventListener("click", () => {
+    if (dialogActive) return;
+    dialogActive = true;
+    clickZone.style.pointerEvents = "none";
+    overlayImg.style.opacity = 1;
+    charBox.style.opacity = 1;
+    charBox.textContent = "";
+    bigClock.style.opacity = 0.1;
+    goTo("bed_transition");
+});
 
 // laptop screen clock
 const CLOCK_SCREEN_X = 0.487;

@@ -75,7 +75,6 @@ const dialogTree = {
 
             { text: "When I try to say what I think out loud, I tend to make mistakes. If I make just a single one, everything that comes after contradicts my thoughts. And I end up with the opposite position.", mood: "sad_one" },
    
-            { text: "I'm sad because the dreams just won't come anymore.",                                                                                                               mood: "sad_one",    next: "dreams_response" },
             { text: "I can create a whole world with them(my thoughts). This place is safe, and nothing bad will happen here. Nothing good will happen either, though.",                              mood: "sad_one"     },
             { text: "I'm all alone, but at the same time it feels like I'm not. There are a lot of thoughts in my head, they always keep me entertained.",                              mood: "neutral_one", next: "alone_response" },
 
@@ -226,7 +225,7 @@ const dialogTree = {
  
     thoughts4: {
         type: "say",
-        player: "(Im trying to help you, so no more fireflies, say it)",
+        player: "(Im trying to help you, so, no more fireflies.)",
         replies: [
             { text: "...", mood: "sad_crossed", eyes: "closed", sob: true },
         ],
@@ -429,7 +428,6 @@ const dialogTree = {
         next: "end",
     },
 
-    // "It's empty here..." → (...)
     empty_response: {
         type: "choice",
         options: [
@@ -446,7 +444,7 @@ const dialogTree = {
         next: "end",
     },
 
-    // "I don't like when this happens..." → (I'm worried about you.)
+  
     worried_response: {
         type: "choice",
         options: [
@@ -458,13 +456,12 @@ const dialogTree = {
     worried_iknow: {
         type: "say",
         replies: [
-            { text: "I know!",                              mood: "nerv_crossed" },
             { text: "I've been acting weird, haven't I?",  mood: "sad_crossed"  },
         ],
         next: "end",
     },
  
-    // "I'm sad because the dreams just won't come anymore." → (Sorry for being rude.)
+
     dreams_response: {
         type: "choice",
         options: [
@@ -473,10 +470,18 @@ const dialogTree = {
         ],
     },
 
+    dreams_notfault1: {
+        type: "say",
+        replies: [
+            { text: "...", mood: "sad_one", eyes: "closed", silent: true },
+        ],
+        next: "end",
+    },
+
+
     dreams_notfault: {
         type: "say",
         replies: [
-            { text: "It's not your fault.",   mood: "sad_one" },
             { text: "It's never your fault.", mood: "sad_one" },
         ],
         next: "end",
@@ -603,10 +608,61 @@ const dialogTree = {
 
     counting_response: {
         type: "say",
-        player: "(you know wheel that I can still hear you.)",
+        player: "(you know well that I can still hear you.)",
         replies: [
              { text: "what did you say, speak louder next time, I didnt hear you ", mood: "smile_one", eyes: "closed", },
         ],
         next: "end",
+    },
+
+    bed_transition: {
+        type: "say",
+        player: "(why don't you lie down for a bit.)",
+        replies: [
+            { text: "...", mood: "neutral", silent: true },
+        ],
+        next: "scene_floor",
+    },
+
+    scene_floor: {
+        type: "scene",
+        scene: "floor",
+        next: null,
+    },
+
+    greet_floor: {
+        type: "say",
+        player: "(hey.)",
+        replies: [
+            { text: "look who's back", mood: "floor_neutral" },
+            { text: "Oh, hi.",         mood: "floor_neutral" },
+            { text: "hey.",            mood: "floor_neutral" },
+            { text: "hello.",          mood: "floor_neutral" },
+        ],
+        next: "main_choices_floor",
+    },
+
+    main_choices_floor: {
+        type: "choice",
+        options: [
+            { label: "(So, what are you thinking?)", next: "thinking" },
+            { label: "(what do you want to do?)",    next: "ready"    },
+            { label: "(you should get up)",          next: "floor_get_up" },
+        ],
+    },
+
+    floor_get_up: {
+        type: "say",
+        player: "(you should get up.)",
+        replies: [
+            { text: "...fine.", mood: "floor_neutral", eyes: "half" },
+        ],
+        next: "scene_standing",
+    },
+
+    scene_standing: {
+        type: "scene",
+        scene: "standing",
+        next: null,
     },
 }

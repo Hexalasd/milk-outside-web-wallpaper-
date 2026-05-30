@@ -120,6 +120,14 @@ const moods = {
         eyesOpen:"conf_1_eyes_open", eyesHalf:"conf_1_eyes_half", eyesClosed:"conf_eyes_closed",
         mouthClosed:"conf_mouth_closed", mouthHalf:"conf_mouth_half", mouthFull:"conf_mouth_full",
     },
+
+    // cg_floor — single neutral pose
+    floor_neutral: {
+        base: "resources/character/characterSprites/cg_floor",
+        bodies: ["1"],
+        eyesOpen:"eyes_open", eyesHalf:"eyes_half", eyesClosed:"eyes_closed",
+        mouthClosed:"mouth_closed", mouthHalf:"mouth_half", mouthFull:"mouth_full",
+    },
 };
 
 let currentMood = moods.neutral;

@@ -40,7 +40,7 @@ function stopTalking() {
     talkSobAudio.currentTime = 0;
     talkingState = "end";
 }
- 
+
 function typeText(el, text, onDone) {
     el.textContent = "";
     skipEl = el; skipTarget = text;
@@ -66,7 +66,9 @@ function applyEyeOverride() {
 }
 
 function speakLine(entry) {
-    setMood(entry.mood);
+    // in floor scene, ignore mood from dialogue — always stay floor_neutral
+    const moodKey = (currentScene === "floor") ? "floor_neutral" : entry.mood;
+    setMood(moodKey);
 
     // eye override
     eyeOverride = entry.eyes || null;
@@ -127,15 +129,17 @@ function hideUI() {
     bigClock.style.opacity = (typeof laptopMode !== "undefined" && laptopMode === 2) ? 1 : 0;
 }
 
+function endDialog() {
+    hideUI();
+    // restore idle mood for current scene
+    setMood(currentScene === "floor" ? "floor_neutral" : "neutral");
+    dialogActive = false;
+    clickZone.style.pointerEvents = "auto";
+}
+
 async function goTo(nodeId) {
     const node = dialogTree[nodeId];
-    if (!node) {
-        hideUI();
-        setMood("neutral");
-        dialogActive = false;
-        clickZone.style.pointerEvents = "auto";
-        return;
-    }
+    if (!node) { endDialog(); return; }
 
     if (node.type === "say") {
         hideChoices();
@@ -161,11 +165,13 @@ async function goTo(nodeId) {
         playerBox.style.opacity = 0;
         showChoices(node);
 
+    } else if (node.type === "scene") {
+        // scene transition node: { type:"scene", scene:"sceneName", next:"nodeId" }
+        await setScene(node.scene);
+        goTo(node.next || null);
+
     } else if (node.type === "end" || !node.type) {
-        hideUI();
-        setMood("neutral");
-        dialogActive = false;
-        clickZone.style.pointerEvents = "auto";
+        endDialog();
     }
 }
 
@@ -177,7 +183,8 @@ clickZone.onclick = () => {
     charBox.style.opacity = 1;
     charBox.textContent = "";
     bigClock.style.opacity = 0.1;
-    goTo("greet");
+    // greet node is scene-aware
+    goTo(currentScene === "floor" ? "greet_floor" : "greet");
 };
 
 // mouth animation
