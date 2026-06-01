@@ -66,8 +66,10 @@ function applyEyeOverride() {
 }
 
 function speakLine(entry) {
-    // in floor scene, ignore mood from dialogue — always stay floor_neutral
-    const moodKey = (currentScene === "floor") ? "floor_neutral" : entry.mood;
+    // in floor scene, only allow floor_* moods — block standing moods
+    const moodKey = (currentScene === "floor" && !(entry.mood || "").startsWith("floor_"))
+        ? "floor_neutral"
+        : (entry.mood || "neutral");
     setMood(moodKey);
 
     // eye override
@@ -131,10 +133,10 @@ function hideUI() {
 
 function endDialog() {
     hideUI();
-    // restore idle mood for current scene
     setMood(currentScene === "floor" ? "floor_neutral" : "neutral");
     dialogActive = false;
     clickZone.style.pointerEvents = "auto";
+    startIdle();
 }
 
 async function goTo(nodeId) {
@@ -178,12 +180,12 @@ async function goTo(nodeId) {
 clickZone.onclick = () => {
     if (dialogActive) return;
     dialogActive = true;
+    resetIdle();
     clickZone.style.pointerEvents = "none";
     overlayImg.style.opacity = 1;
     charBox.style.opacity = 1;
     charBox.textContent = "";
     bigClock.style.opacity = 0.1;
-    // greet node is scene-aware
     goTo(currentScene === "floor" ? "greet_floor" : "greet");
 };
 
@@ -195,6 +197,7 @@ setInterval(() => {
         case "half_closed":charMouth.src = `${currentMood.base}/${currentMood.mouthHalf}.png`;   talkingState = "closed";      break;
         case "open":       charMouth.src = `${currentMood.base}/${currentMood.mouthFull}.png`;   talkingState = "half_closed"; break;
         case "end":        charMouth.src = `${currentMood.base}/${currentMood.mouthClosed}.png`; break;
+        case "idle_sleep": break; // mouth locked by idle system — do nothing
     }
 }, 100);
 

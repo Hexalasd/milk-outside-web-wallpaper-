@@ -133,36 +133,13 @@
         }
 
         #sceneWipe {
-            position: fixed; inset: 0;
+            position: fixed;
+            top: -10%; left: -10%;
+            width: 140%; height: 140%;
             z-index: 100;
             pointer-events: none;
-            background: #000;
-            /* clip-path driven by JS; filter applied via SVG filter below */
-            filter: url(#wipeFilter);
-            clip-path: circle(0% at 50% 50%);
-            will-change: clip-path;
-        }
-
-        #sceneWipe.covering {
-            transition: clip-path 0.7s ease-in;
-            clip-path: circle(150% at 50% 50%);
-        }
-
-        #sceneWipe.revealing {
-            transition: clip-path 0.7s ease-out;
-            clip-path: circle(0% at 50% 50%);
         }
     </style>
-
-    <!-- SVG filter for liquid edge distortion -->
-    <svg width="0" height="0" style="position:absolute">
-        <defs>
-            <filter id="wipeFilter" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-                <feTurbulence id="wipeTurb" type="turbulence" baseFrequency="0.012" numOctaves="4" seed="8" result="turb"/>
-                <feDisplacementMap in="SourceGraphic" in2="turb" scale="80" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>
-        </defs>
-    </svg>
 </head>
 <body>
     <audio id="ambienceAudio" src="resources/backgroundAmbience/milk4.mp3" loop></audio>
@@ -185,7 +162,7 @@
     <div id="laptopClock"></div>
     <div id="bigClock"></div>
 
-    <div id="sceneWipe"></div>
+    <canvas id="sceneWipe"></canvas>
     <div id="playerBox"></div>
     <div id="charBox"></div>
     <div id="choiceMenu"></div>
@@ -215,7 +192,6 @@
         const bigClock      = document.getElementById("bigClock");
         const playerSfx     = document.getElementById("playerSfx");
         const sceneWipe     = document.getElementById("sceneWipe");
-        const wipeTurb      = document.getElementById("wipeTurb");
     </script>
 
     <script>
@@ -226,10 +202,12 @@
     <script src="dialog.js"></script>
     <script src="moods.js"></script>
     <script src="scenes.js"></script>
+    <script src="idle.js"></script>
     <script src="engine.js"></script>
     <script src="world.js"></script>
     <script>
-        setScene("standing");
+        setScene("standing", { intro: true });
+        startIdle();
     </script>
 </body>
 </html>

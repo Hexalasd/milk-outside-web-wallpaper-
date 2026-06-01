@@ -32,7 +32,7 @@ const dialogTree = {
             { text: "look who's back",            mood: "conf_crossed"  },
             { text: "Oh, hi.",           mood: "zout_crossed"  },
             { text: "hey.",                          mood: "nerv_crossed"  },
-            { text: "Aren´t you even a little bit happy? Not even the slightest bit?.",                          mood: "nerv_crossed"  },
+            { text: "Aren't you even a little bit happy? Not even the slightest bit?",                          mood: "nerv_crossed"  },
             { text: "why so dry.",                          mood: "nerv_crossed"  },
             { text: "hello.",         mood: "smile_one" },
             { text: "hey, you finally returned.",           mood: "smile_crossed" },
@@ -56,34 +56,35 @@ const dialogTree = {
            { text: "That I need to keep my mouth shut...Yeah, you know what, that's my dream! Keep my mouth shut, never ever get up from bed, never see or hear anything... Just dream on and on... oh, why is everything so terrible?", mood: "sad", next: "dream_response" },
            
             { text: "I start panicking as soon as I get in a multiple choice situation. I'll just keep changing my mind and end up crying and running away. Do you want that to happen?", mood: "nerv_crossed", next: "panick_response"   },
+            { text: "I start panicking as soon as I get in a multiple choice situation. I'll just keep changing my mind and end up crying and running away. Do you want that to happen?", mood: "nerv_crossed", next: "panick_response"   },
             { text: "Sometimes, I feel like the whole world pretends to be crazy. As if it's trying to make me believe in something that doesn't exist.",                                mood: "mad_crossed",    next: "balcony_response"  },
             { text: "Everything around me was created for my sake. To deceive, trick, confuse me... If that's true, I guess I'm not so crazy myself, after all?",                       mood: "zout_crossed"    },
             { text: "I don't like when this happens. I want to remember certain things only when I want to.",                                                                            mood: "nerv_crossed",   next: "worried_response" },
             { text: "From around every corner, every balcony, ceiling, attic, wall... I always feel many pairs of watchful eyes directed at me. And now they watch me from the screens, too.", mood: "nerv_crossed" },
             { text: "I'm also scared that when something bad happens, something way worse will happen!",                                                                                 mood: "mad_crossed"     },
-            { text: "I cant remember the name of the 3D modeling program I used to used use... was it called blunder....?",                                                               mood: "sad_crossed"    },
+            { text: "I can't remember the name of the 3D modeling program I used to use... was it called blunder....?",                                                               mood: "sad_crossed"    },
  
-            { text: "I start counting in my mind. Two squared, two by two squared, a square squared, a square pyramid squared, a pyramidal structure cubed, a pyramidal structure hypercubed...", mood: "zout_crossed", eyes:closed , silent: true, next:"counting_response" },
+            { text: "I start counting in my mind. Two squared, two by two squared, a square squared, a square pyramid squared, a pyramidal structure cubed, a pyramidal structure hypercubed...", mood: "zout_crossed", eyes: "closed", silent: true, next:"counting_response" },
 
 
             { text: "Everything that happened next, happened after something, that led to everything that happened, after what had happened.",                                             mood: "zout_crossed" },
             { text: "It's empty here, and it makes me feel neither good nor bad.",                                                                                                       mood: "zout_crossed", next: "empty_response" },
             { text: "If I lose something then find it again it's just going back to start point. No changes at all. A zero sum game.",                                                   mood: "zout_crossed", next: "zerosumgame_response" },
-            { text: "A billion pounds of concrete and a million miles of emptiness. It's impossible to stay sane when you're near cosmic numbers like that, looking at them, touching them. Even thinking of them makes me feel unimaginable horror.", mood: "neutral_crossed", eyes: closed, silent: true },
+            { text: "A billion pounds of concrete and a million miles of emptiness. It's impossible to stay sane when you're near cosmic numbers like that, looking at them, touching them. Even thinking of them makes me feel unimaginable horror.", mood: "neutral_crossed", eyes: "closed", silent: true },
             { text: "who the hell is steve jobs?",                                                   mood: "mad_crossed" },
-            { text: "they cant watch me from the radios but they sure can hear me from them.",                                                   mood: "mad_crossed" },
+            { text: "they can't watch me from the radios but they sure can hear me from them.",                                                   mood: "mad_crossed" },
 
             { text: "When I try to say what I think out loud, I tend to make mistakes. If I make just a single one, everything that comes after contradicts my thoughts. And I end up with the opposite position.", mood: "sad_one" },
    
-            { text: "I can create a whole world with them(my thoughts). This place is safe, and nothing bad will happen here. Nothing good will happen either, though.",                              mood: "sad_one"     },
+            { text: "I can create a whole world with them (my thoughts). This place is safe, and nothing bad will happen here. Nothing good will happen either, though.",                              mood: "sad_one"     },
             { text: "I'm all alone, but at the same time it feels like I'm not. There are a lot of thoughts in my head, they always keep me entertained.",                              mood: "neutral_one", next: "alone_response" },
 
       
             { text: "I've spent months memorizing the location of every item in my room. That's why I can see them so clearly and vividly. You won't get it.",                           mood: "conf_one"    },
             { text: "I definitely feel. Sometimes that's more than enough.",                                                                                                             mood: "neutral", next: "feel_response" },
-            { text: "I'm want to sleep, of course! Hoping that tomorrow will come only after a year, or a decade. Imagining myself to be outside of my mortal shell, but at the same time still being me. Ridiculous, like milk outside a bag of milk. And yet...", mood: "nerv", next: "sleep_response" },
+            { text: "I want to sleep, of course! Hoping that tomorrow will come only after a year, or a decade. Imagining myself to be outside of my mortal shell, but at the same time still being me. Ridiculous, like milk outside a bag of milk. And yet...", mood: "nerv", next: "sleep_response" },
             { text: "You don't have to talk out loud for me to understand that you're worried about me. I know that already.",                                                           mood: "neutral" },
-            { text: "I had a friend online, my best friend! Even if the combination of letters he used instead of his name wasn't that cool... Come to think of it, the picture he used instead of his face was also boring and unattractive. He broke the rules of being online... why was he doing that?", mood: "nerv_crossed", next: "friend_response" },
+            { text: "I had a friend online, my best friend! Even if the combination of letters he used instead of his name wasn't that cool... Come to think of it, the combination of pixels he used instead of his face was also boring and unattractive. He broke the rules of being online... why was he doing that?", mood: "nerv_crossed", next: "friend_response" },
         ],
         next: "end",
     },
@@ -91,7 +92,7 @@ const dialogTree = {
     ready: {
         type: "say",
         replies: [
-            { text: "Thats the spirit!", mood: "smile_one" },
+            { text: "That's the spirit!", mood: "smile_one" },
             { text: "Um...let me think...", mood: "smile_one", eyes:"closed" },
         ],
         next: "activities",
@@ -125,7 +126,7 @@ const dialogTree = {
         type: "say",
         player: "(and?)",
         replies: [
-            { text: "I..I think It will be better if you chosee what to do, like the other day remember?", mood: "nerv_crossed", eyes:"closed",},
+            { text: "I..I think it will be better if you chose what to do, like the other day, remember?", mood: "nerv_crossed", eyes:"closed",},
         ],
         next: "activities4",
     },
@@ -144,7 +145,7 @@ const dialogTree = {
     activities4b: {
         type: "say",
         replies: [
-            { text: "I know ... but now its not the time to get serious", mood: "mad_one" },
+            { text: "I know ... but now it's not the time to get serious", mood: "mad_one" },
         ],
         next: "activities4b1",
     },
@@ -153,7 +154,7 @@ const dialogTree = {
         type: "say",
         player: "(Ok, your choice then (pun intended).)",
         replies: [
-            { text: "At least im making the effort.", mood: "mad_crossed" },
+            { text: "At least I'm making the effort.", mood: "mad_crossed" },
         ],
         next: "acceptance_response",
     },
@@ -161,7 +162,7 @@ const dialogTree = {
     activities4a: {
         type: "say",
         replies: [
-            { text: "hey dont be mean...Im trying my best here.", mood: "sad" },
+            { text: "hey don't be mean...I'm trying my best here.", mood: "sad" },
         ],
         next: "acceptance_response",
     },
@@ -202,7 +203,7 @@ const dialogTree = {
     thoughts: {
     type: "say",
     replies: [
-        { text: "Oh yeah, the fireflies, that was interesting, whe can do that again.", mood: "smile" },
+        { text: "Oh yeah, the fireflies, that was interesting, we can do that again.", mood: "smile" },
     ],
     next: "thoughts2",
     },
@@ -210,7 +211,7 @@ const dialogTree = {
     thoughts2: {
         type: "choice",
         options: [
-            { label: "(do you even remember what happened yesterday, were are not doing that again?)", next: "thoughts3" },
+            { label: "(do you even remember what happened yesterday, we are not doing that again?)", next: "thoughts3" },
             { label: "(sure)", next: "act_menu", disabled: true},
         ],
     },
@@ -225,7 +226,7 @@ const dialogTree = {
  
     thoughts4: {
         type: "say",
-        player: "(Im trying to help you, so, no more fireflies.)",
+        player: "(I'm trying to help you, so, no more fireflies.)",
         replies: [
             { text: "...", mood: "sad_crossed", eyes: "closed", sob: true },
         ],
@@ -244,7 +245,7 @@ const dialogTree = {
     games: {
         type: "say",
         replies: [
-            { text: "god no... and even if I wanted to the laptop has benn stuck in this creepy clock mode and it isn't responding to anything I even tried unplugging it.", mood: "nerv_one" },
+            { text: "god no... and even if I wanted to, the laptop has been stuck in this creepy clock mode and it isn't responding to anything, I even tried unplugging it.", mood: "nerv_one" },
         ],
         next: "games1",
     },
@@ -254,7 +255,7 @@ const dialogTree = {
         options: [
                 { label: "(huh, weirdly convenient)", next: "games2" },
                 { label: "(did you try clicking on it?)", next: "games3" },
-                { label: "(lets do something else then)", next: "act_menu" },
+                { label: "(let's do something else then)", next: "act_menu" },
         ],
         next: "act_menu",
     },
@@ -262,7 +263,7 @@ const dialogTree = {
     games2: {
         type: "say",
         replies: [
-            { text: "I know right", mood: "conf_crossed" },
+            { text: "I know, right", mood: "conf_crossed" },
         ],
         next: "act_menu",
     },
@@ -306,7 +307,7 @@ const dialogTree = {
     "panick_response" : {
         type: "choice",
         options: [
-            { label: "(why would that happen, youre not even choosing anything right now.)", next: "panick_response2" },
+            { label: "(why would that happen, you're not even choosing anything right now.)", next: "panick_response2" },
             { label: "(*stay quiet on purpose*)",                                    next: "panick_response2A"          },
         ],
         next: "end",
@@ -348,7 +349,7 @@ const dialogTree = {
      "panick_response2A4" :{
         type: "say",
         replies: [
-            { text: "please dont go", mood: "nerv", sob:true, next: "panick_response2A5", eyes: "half" },
+            { text: "please don't go", mood: "nerv", sob:true, next: "panick_response2A5", eyes: "half" },
         ],
         next: "end",
      },
@@ -358,7 +359,7 @@ const dialogTree = {
         type: "say",
         player: "(Fine, just stop whining.)",
         replies: [
-                { text: "(snif)...mean.", mood: "mad_crossed",},
+                { text: "(sniff)...mean.", mood: "mad_crossed",},
         ],
         next: "end",
     },
@@ -366,7 +367,7 @@ const dialogTree = {
     panick_response2 :{
         type: "say",
         replies: [
-            { text: "of course were choosing something dummy, we're always choosing something", mood: "mad_crossed",     next: "panick_response2B" },
+            { text: "of course we're choosing something dummy, we're always choosing something", mood: "mad_crossed",     next: "panick_response2B" },
         ],
         next: "end",
      },
@@ -391,7 +392,7 @@ const dialogTree = {
      panick_response2B2 :{
         type: "say",
         replies: [
-              { text: "Neverming... I dont want to talk about it anymore", mood: "mad_one", },
+              { text: "Nevermind... I don't want to talk about it anymore", mood: "mad_one", },
          ],
         next: "end",
      },
@@ -466,7 +467,7 @@ const dialogTree = {
         type: "choice",
         options: [
             { label: "(Sorry for being rude.)",  next: "dreams_notfault"  },
-            { label: "(lets go.)",                     next: "end"              },
+            { label: "(let's go.)",                     next: "end"              },
         ],
     },
 
@@ -548,7 +549,7 @@ const dialogTree = {
 
     zerosumgame_sleep: {
         type: "say",
-        player: "(You shouldn't think too much, it hurts you.)",
+        player: "(You really shouldn't think too much, it hurts you.)",
         replies: [
             { text: "I wanna sleep...", mood: "sad_crossed", eyes: "half" },
         ],
@@ -610,7 +611,7 @@ const dialogTree = {
         type: "say",
         player: "(you know well that I can still hear you.)",
         replies: [
-             { text: "what did you say, speak louder next time, I didnt hear you ", mood: "smile_one", eyes: "closed", },
+             { text: "what did you say, speak louder next time, I didn't hear you", mood: "smile_one", eyes: "closed", },
         ],
         next: "end",
     },
@@ -634,10 +635,7 @@ const dialogTree = {
         type: "say",
         player: "(hey.)",
         replies: [
-            { text: "look who's back", mood: "floor_neutral" },
-            { text: "Oh, hi.",         mood: "floor_neutral" },
-            { text: "hey.",            mood: "floor_neutral" },
-            { text: "hello.",          mood: "floor_neutral" },
+            { text: "look who's back", mood: "floor_right" },
         ],
         next: "main_choices_floor",
     },
@@ -656,6 +654,7 @@ const dialogTree = {
         player: "(you should get up.)",
         replies: [
             { text: "...fine.", mood: "floor_neutral", eyes: "half" },
+            { text: "up I go", mood: "floor_neutral" },
         ],
         next: "scene_standing",
     },

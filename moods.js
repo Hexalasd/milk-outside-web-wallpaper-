@@ -121,11 +121,17 @@ const moods = {
         mouthClosed:"conf_mouth_closed", mouthHalf:"conf_mouth_half", mouthFull:"conf_mouth_full",
     },
 
-    // cg_floor — single neutral pose
+    // cg_floor
     floor_neutral: {
         base: "resources/character/characterSprites/cg_floor",
         bodies: ["1"],
         eyesOpen:"eyes_open", eyesHalf:"eyes_half", eyesClosed:"eyes_closed",
+        mouthClosed:"mouth_closed", mouthHalf:"mouth_half", mouthFull:"mouth_full",
+    },
+    floor_right: {
+        base: "resources/character/characterSprites/cg_floor",
+        bodies: ["1"],
+        eyesOpen:"eyes_open_right", eyesHalf:"eyes_half_right", eyesClosed:"eyes_closed",
         mouthClosed:"mouth_closed", mouthHalf:"mouth_half", mouthFull:"mouth_full",
     },
 };

@@ -23,27 +23,64 @@ const ambienceTracks = [
 ];
 let currentTrackIndex = 0;
 
+// returns the bounding rect of the rendered 16:9 background in screen space
+function getBgRect() {
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const bgAspect = 16 / 9, winAspect = vw / vh;
+    if (winAspect > bgAspect) {
+        const bgH = vw / bgAspect;
+        return { bgW: vw, bgH, bgX: 0, bgY: (vh - bgH) / 2 };
+    } else {
+        const bgW = vh * bgAspect;
+        return { bgW, bgH: vh, bgX: (vw - bgW) / 2, bgY: 0 };
+    }
+}
+
+// positions an element using bg-relative fractions: { el, x, y, w }
+function positionEl(el, x, y, w) {
+    const { bgW, bgH, bgX, bgY } = getBgRect();
+    el.style.left   = (bgX + bgW * x) + "px";
+    el.style.top    = (bgY + bgH * y) + "px";
+    el.style.width  = (bgW * w) + "px";
+    el.style.height = "auto";
+}
+
 // radio position — fractions of the rendered 16:9 bg canvas
 const RADIO_X = 0.620;
 const RADIO_W = 0.070;
 const RADIO_Y = 0.289;
 
-function positionRadio() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const bgAspect = 16 / 9, winAspect = vw / vh;
-    let bgW, bgH, bgX, bgY;
-    if (winAspect > bgAspect) {
-        bgW = vw; bgH = vw / bgAspect; bgX = 0; bgY = (vh - bgH) / 2;
-    } else {
-        bgH = vh; bgW = vh * bgAspect; bgY = 0; bgX = (vw - bgW) / 2;
-    }
-    radio1.style.left  = (bgX + bgW * RADIO_X) + "px";
-    radio1.style.top   = (bgY + bgH * RADIO_Y) + "px";
-    radio1.style.width = (bgW * RADIO_W) + "px";
-    radio1.style.height = "auto";
-}
+// radio2 position — windowsill radio (centre-right of bg)
+const RADIO2_X = 0.3567;
+const RADIO2_W = 0.0403;
+const RADIO2_Y = 0.292;
+
+// radio3 position
+const RADIO3_X = 0.906;
+const RADIO3_W = 0.091;
+const RADIO3_Y = 0.4037;
+
+// bed position — fractions of the rendered 16:9 bg canvas
+const BED_X = 0.2855;
+const BED_W = 0.4285;
+const BED_Y = 0.788;
+
+function positionRadio()  { positionEl(radio1, RADIO_X,  RADIO_Y,  RADIO_W);  }
+function positionRadio2() { positionEl(radio2, RADIO2_X, RADIO2_Y, RADIO2_W); }
+function positionRadio3() { positionEl(radio3, RADIO3_X, RADIO3_Y, RADIO3_W); }
+function positionBed()    { positionEl(bed1,   BED_X,    BED_Y,    BED_W);    }
+
 positionRadio();
-window.addEventListener("resize", positionRadio);
+positionRadio2();
+positionRadio3();
+positionBed();
+window.addEventListener("resize", () => {
+    positionRadio();
+    positionRadio2();
+    positionRadio3();
+    positionBed();
+    positionLaptop();
+});
 
 radio1.addEventListener("mouseenter", () => { radio1.style.opacity = 1; });
 radio1.addEventListener("mouseleave", () => { radio1.style.opacity = 0; });
@@ -53,28 +90,6 @@ radio1.addEventListener("click", () => {
     ambienceAudio.play().catch(() => {});
 });
 
-// radio2 position — windowsill radio (centre-right of bg)
-const RADIO2_X = 0.3567;
-const RADIO2_W = 0.0403;
-const RADIO2_Y = 0.292;
-
-function positionRadio2() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const bgAspect = 16 / 9, winAspect = vw / vh;
-    let bgW, bgH, bgX, bgY;
-    if (winAspect > bgAspect) {
-        bgW = vw; bgH = vw / bgAspect; bgX = 0; bgY = (vh - bgH) / 2;
-    } else {
-        bgH = vh; bgW = vh * bgAspect; bgY = 0; bgX = (vw - bgW) / 2;
-    }
-    radio2.style.left  = (bgX + bgW * RADIO2_X) + "px";
-    radio2.style.top   = (bgY + bgH * RADIO2_Y) + "px";
-    radio2.style.width = (bgW * RADIO2_W) + "px";
-    radio2.style.height = "auto";
-}
-positionRadio2();
-window.addEventListener("resize", positionRadio2);
-
 radio2.addEventListener("mouseenter", () => { radio2.style.opacity = 1; });
 radio2.addEventListener("mouseleave", () => { radio2.style.opacity = 0; });
 radio2.addEventListener("click", () => {
@@ -83,28 +98,6 @@ radio2.addEventListener("click", () => {
     ambienceAudio.play().catch(() => {});
 });
 
-// radio3 position
-const RADIO3_X = 0.906;
-const RADIO3_W = 0.091;
-const RADIO3_Y = 0.4037;
-
-function positionRadio3() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const bgAspect = 16 / 9, winAspect = vw / vh;
-    let bgW, bgH, bgX, bgY;
-    if (winAspect > bgAspect) {
-        bgW = vw; bgH = vw / bgAspect; bgX = 0; bgY = (vh - bgH) / 2;
-    } else {
-        bgH = vh; bgW = vh * bgAspect; bgY = 0; bgX = (vw - bgW) / 2;
-    }
-    radio3.style.left   = (bgX + bgW * RADIO3_X) + "px";
-    radio3.style.top    = (bgY + bgH * RADIO3_Y) + "px";
-    radio3.style.width  = (bgW * RADIO3_W) + "px";
-    radio3.style.height = "auto";
-}
-positionRadio3();
-window.addEventListener("resize", positionRadio3);
-
 radio3.addEventListener("mouseenter", () => { radio3.style.opacity = 1; });
 radio3.addEventListener("mouseleave", () => { radio3.style.opacity = 0; });
 radio3.addEventListener("click", () => {
@@ -112,28 +105,6 @@ radio3.addEventListener("click", () => {
     ambienceAudio.src = ambienceTracks[currentTrackIndex];
     ambienceAudio.play().catch(() => {});
 });
-
-// bed position — fractions of the rendered 16:9 bg canvas
-const BED_X = 0.2855;
-const BED_W = 0.4285;
-const BED_Y = 0.788;
-
-function positionBed() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const bgAspect = 16 / 9, winAspect = vw / vh;
-    let bgW, bgH, bgX, bgY;
-    if (winAspect > bgAspect) {
-        bgW = vw; bgH = vw / bgAspect; bgX = 0; bgY = (vh - bgH) / 2;
-    } else {
-        bgH = vh; bgW = vh * bgAspect; bgY = 0; bgX = (vw - bgW) / 2;
-    }
-    bed1.style.left  = (bgX + bgW * BED_X) + "px";
-    bed1.style.top   = (bgY + bgH * BED_Y) + "px";
-    bed1.style.width = (bgW * BED_W) + "px";
-    bed1.style.height = "auto";
-}
-positionBed();
-window.addEventListener("resize", positionBed);
 
 bed1.addEventListener("mouseenter", () => { bed1.style.opacity = 1; });
 bed1.addEventListener("mouseleave", () => { bed1.style.opacity = 0; });
@@ -172,22 +143,10 @@ const LAPTOP_W = 0.0695;  // adjust width here
 const LAPTOP_Y = 0.51;
 
 function positionLaptop() {
-    const vw = window.innerWidth, vh = window.innerHeight;
-    const bgAspect = 16 / 9, winAspect = vw / vh;
-    let bgW, bgH, bgX, bgY;
-    if (winAspect > bgAspect) {
-        bgW = vw; bgH = vw / bgAspect; bgX = 0; bgY = (vh - bgH) / 2;
-    } else {
-        bgH = vh; bgW = vh * bgAspect; bgY = 0; bgX = (vw - bgW) / 2;
-    }
-    laptop1.style.left   = (bgX + bgW * LAPTOP_X) + "px";
-    laptop1.style.top    = (bgY + bgH * LAPTOP_Y) + "px";
-    laptop1.style.width  = (bgW * LAPTOP_W) + "px";
-    laptop1.style.height = "auto";
+    positionEl(laptop1, LAPTOP_X, LAPTOP_Y, LAPTOP_W);
     positionClock();
 }
 positionLaptop();
-window.addEventListener("resize", positionLaptop);
 
 // laptop modes: 0 = small clock on screen, 1 = off, 2 = big clock
 let laptopMode = 0;
