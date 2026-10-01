@@ -1,7 +1,6 @@
 const SP = "resources/character/characterSprites/standing";
 
 const moods = {
-    // arms_down
     neutral: {
         base: `${SP}/arms_down/neutral`,
         bodies: ["neutral_1","neutral_2","neutral_3","neutral_4"],
@@ -39,7 +38,6 @@ const moods = {
         mouthClosed:"conf_mouth_closed", mouthHalf:"conf_mouth_half", mouthFull:"conf_mouth_full",
     },
 
-    // arms_crossed
     neutral_crossed: {
         base: `${SP}/arms_crossed/neutral`,
         bodies: ["neutral_1","neutral_2","neutral_3","neutral_4"],
@@ -83,7 +81,6 @@ const moods = {
         mouthClosed:"zout_mouth_closed", mouthHalf:"zout_mouth_half", mouthFull:"zout_mouth_full",
     },
 
-    // one_arm
     neutral_one: {
         base: `${SP}/one_arm/neutral`,
         bodies: ["neutral_1","neutral_2","neutral_3"],
@@ -121,7 +118,6 @@ const moods = {
         mouthClosed:"conf_mouth_closed", mouthHalf:"conf_mouth_half", mouthFull:"conf_mouth_full",
     },
 
-    // cg_floor
     floor_neutral: {
         base: "resources/character/characterSprites/cg_floor",
         bodies: ["1"],

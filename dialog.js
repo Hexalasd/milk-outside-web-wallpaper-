@@ -1,24 +1,24 @@
-// Dialog tree — edit this file to add/change dialogue.
+// Árbol de diálogo — edita este archivo para añadir/cambiar diálogos.
 //
-// NODE TYPES:
-//   say    — char speaks (random from replies[]), waits click, goes to next
-//   choice — shows option buttons, each option has its own next
-//   end    — closes the dialogue
+// TIPOS DE NODO:
+//   say    — el personaje habla (aleatorio de replies[]), espera clic, pasa al siguiente
+//   choice — muestra botones de opción, cada opción tiene su propio next
+//   end    — cierra el diálogo
 //
-// SAY NODE FIELDS:
-//   player: "text"   — player bubble shown before char speaks (optional)
-//   replies: [...]   — array of reply objects, one picked at random
-//   next: "nodeId"   — where to go after (can be overridden per reply)
+// CAMPOS DEL NODO SAY:
+//   player: "texto"  — burbuja del jugador mostrada antes de que hable el personaje (opcional)
+//   replies: [...]   — array de objetos reply, se elige uno al azar
+//   next: "nodeId"   — a dónde ir después (se puede sobrescribir por reply)
 //
-// REPLY FIELDS:
-//   text: "..."            — dialogue text
-//   mood: "moodKey"        — sprite pose+emotion to use
-//   next: "nodeId"         — overrides node's next for this reply (optional)
-//   sob:  true             — use talkSob.ogg instead of talk.ogg (optional)
-//   silent: true           — no voice, no mouth animation (optional)
-//   eyes: "open|half|closed" — lock eyes to this state, disables blink (optional)
+// CAMPOS DE REPLY:
+//   text: "..."            — texto del diálogo
+//   mood: "moodKey"        — pose+emoción del sprite a usar
+//   next: "nodeId"         — sobrescribe el next del nodo para este reply (opcional)
+//   sob:  true             — usa talkSob.ogg en vez de talk.ogg (opcional)
+//   silent: true           — sin voz, sin animación de boca (opcional)
+//   eyes: "open|half|closed" — fija los ojos a este estado, desactiva el parpadeo (opcional)
 //
-// AVAILABLE MOODS:
+// MOODS DISPONIBLES:
 //   arms_down:    neutral, sad, smile, mad, nerv, conf
 //   arms_crossed: neutral_crossed, sad_crossed, smile_crossed, mad_crossed, nerv_crossed, conf_crossed, zout_crossed
 //   one_arm:      neutral_one, sad_one, smile_one, mad_one, nerv_one, conf_one
@@ -62,7 +62,10 @@ const dialogTree = {
             { text: "I don't like when this happens. I want to remember certain things only when I want to.",                                                                            mood: "nerv_crossed",   next: "worried_response" },
             { text: "From around every corner, every balcony, ceiling, attic, wall... I always feel many pairs of watchful eyes directed at me. And now they watch me from the screens, too.", mood: "nerv_crossed" },
             { text: "I'm also scared that when something bad happens, something way worse will happen!",                                                                                 mood: "mad_crossed"     },
-            { text: "I can't remember the name of the 3D modeling program I used to use... was it called blunder....?",                                                               mood: "sad_crossed"    },
+            { text: "I can't remember the name of the modeling program I used to use... was it called blunder....?",                                                               mood: "sad_crossed"    },
+            { text: "Did you miss your freedom",                                                               mood: "smile"    },
+            { text: "nine days isnt that long",                                                               mood: "smile"    },
+            { text: "how long do you think it will last?",                                                               mood: "smile"    },
  
             { text: "I start counting in my mind. Two squared, two by two squared, a square squared, a square pyramid squared, a pyramidal structure cubed, a pyramidal structure hypercubed...", mood: "zout_crossed", eyes: "closed", silent: true, next:"counting_response" },
 
@@ -488,7 +491,6 @@ const dialogTree = {
         next: "end",
     },
 
-    // "I'm all alone, but at the same time it feels like I'm not..." → (You're afraid of being alone.)
     alone_response: {
         type: "choice",
         options: [
@@ -505,7 +507,6 @@ const dialogTree = {
         next: "end",
     },
 
-    // "I definitely feel. Sometimes that's more than enough." → (Yes.) / (And what do you think?)
     feel_response: {
         type: "choice",
         options: [
@@ -530,7 +531,6 @@ const dialogTree = {
         next: "end",
     },
 
-    // "If I lose something..." → (Why not?) → "And happiness is always about being positive, right?"
     zerosumgame_response: {
         type: "choice",
         options: [
@@ -556,7 +556,6 @@ const dialogTree = {
         next: "end",
     },
 
-    // "...like milk outside a bag of milk. And yet..." → (And yet...?)
     sleep_response: {
         type: "choice",
         options: [
@@ -573,7 +572,6 @@ const dialogTree = {
         next: "end",
     },
 
-    // "I had a friend online..." → (I don't quite get what you mean.)
     friend_response: {
         type: "choice",
         options: [

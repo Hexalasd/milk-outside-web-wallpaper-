@@ -1,13 +1,12 @@
-// Idle behaviour — runs only when dialogActive is false.
-// standing scene: after 10s inactivity → random mood + random eyes (open/half)
-// floor scene:    every 30s → eyes step open→half→closed, stays closed until reset
+// uhhh comportamiento en reposo — solo se ejecuta cuando dialogActive es false.
+// escena standing: tras 10s de inactividad → mood aleatorio + ojos aleatorios (abierto/medio)
+// escena floor:    cada 30s → los ojos pasan abierto→medio→cerrado, se quedan cerrados hasta el reset
 //
-// resetIdle() — call when dialogue starts to restore state and stop timers.
+// resetIdle() — llámalo cuando empieza el diálogo para restaurar el estado y parar los timers.
 
 const IDLE_STANDING_DELAY = 20_000;
 const IDLE_FLOOR_STEP     = 30_000;
 
-// moods available for standing idle (excludes floor_neutral)
 const IDLE_STANDING_MOODS = [
     "neutral", "sad", "smile", "mad", "nerv", "conf",
     "neutral_crossed", "sad_crossed", "smile_crossed", "mad_crossed",
@@ -16,35 +15,28 @@ const IDLE_STANDING_MOODS = [
 ];
 
 let _idleTimer   = null;
-let _idleActive  = false;   // true while idle state is displayed
-let _floorStep   = 0;       // 0=open 1=half 2=closed
-
-// ── helpers ──────────────────────────────────────────────────────────────────
+let _idleActive  = false;
+let _floorStep   = 0;
 
 function _clearTimer() {
     if (_idleTimer) { clearTimeout(_idleTimer); _idleTimer = null; }
 }
 
 function _applyEyes(state) {
-    // state: "open" | "half" | "closed"
     const map = { open: currentMood.eyesOpen, half: currentMood.eyesHalf, closed: currentMood.eyesClosed };
     charEyes.src = `${currentMood.base}/${map[state]}.png`;
 }
-
-// ── standing idle ─────────────────────────────────────────────────────────────
 
 function _doStandingIdle() {
     if (dialogActive || currentScene !== "standing") return;
     _idleActive = true;
 
-    // pick a random mood different from current
     let key;
     do { key = IDLE_STANDING_MOODS[Math.floor(Math.random() * IDLE_STANDING_MOODS.length)]; }
     while (moods[key] === currentMood);
 
     setMood(key);
 
-    // randomly set half eyes and lock blink so the loop doesn't override it
     if (Math.random() < 0.5) {
         charEyes.src = `${currentMood.base}/${currentMood.eyesHalf}.png`;
         blinkLocked = true;
@@ -61,8 +53,6 @@ function _scheduleStanding() {
     _idleTimer = setTimeout(_doStandingIdle, IDLE_STANDING_DELAY);
 }
 
-// ── floor idle ────────────────────────────────────────────────────────────────
-
 function _doFloorStep() {
     if (dialogActive || currentScene !== "floor") return;
     _idleActive = true;
@@ -74,9 +64,8 @@ function _doFloorStep() {
         _applyEyes(states[_floorStep]);
         _idleTimer = setTimeout(_doFloorStep, IDLE_FLOOR_STEP);
     } else {
-        // step 3: eyes closed, mouth half-open (sleeping)
         charMouth.src = `${currentMood.base}/${currentMood.mouthHalf}.png`;
-        talkingState = "idle_sleep"; // prevents mouth loop from writing mouthClosed
+        talkingState = "idle_sleep";
     }
 }
 
@@ -90,9 +79,6 @@ function _scheduleFloor() {
     _idleTimer = setTimeout(_doFloorStep, IDLE_FLOOR_STEP);
 }
 
-// ── public API ────────────────────────────────────────────────────────────────
-
-// Called by engine when dialogue starts — freeze idle, restore sprite to currentMood
 function resetIdle() {
     _clearTimer();
     _idleActive = false;
@@ -101,7 +87,6 @@ function resetIdle() {
     setMood(currentScene === "floor" ? "floor_neutral" : "neutral");
 }
 
-// Called when dialogue ends or scene changes — restart the appropriate idle timer
 function startIdle() {
     _clearTimer();
     _idleActive = false;
@@ -109,7 +94,6 @@ function startIdle() {
     else if (currentScene === "floor") _scheduleFloor();
 }
 
-// reset floor eye step when returning to floor (so eyes start open again)
 function resetFloorIdle() {
     _floorStep = 0;
 }

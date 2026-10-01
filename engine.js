@@ -1,4 +1,4 @@
-// dialogue engine — goTo(), typeText(), speakLine(), UI helpers
+// Motor de diálogo veri cool — goTo(), typeText(), speakLine(), helpers de UI
 
 let dialogActive = false;
 let talkingState = "end";
@@ -56,7 +56,7 @@ function typeText(el, text, onDone) {
     }, 25);
 }
 
-let eyeOverride = null; // null | "open" | "half" | "closed"
+let eyeOverride = null;
 let blinkLocked = false;
 
 function applyEyeOverride() {
@@ -66,13 +66,11 @@ function applyEyeOverride() {
 }
 
 function speakLine(entry) {
-    // in floor scene, only allow floor_* moods — block standing moods
     const moodKey = (currentScene === "floor" && !(entry.mood || "").startsWith("floor_"))
         ? "floor_neutral"
         : (entry.mood || "neutral");
     setMood(moodKey);
 
-    // eye override
     eyeOverride = entry.eyes || null;
     blinkLocked = !!eyeOverride;
     if (eyeOverride) applyEyeOverride();
@@ -168,7 +166,6 @@ async function goTo(nodeId) {
         showChoices(node);
 
     } else if (node.type === "scene") {
-        // scene transition node: { type:"scene", scene:"sceneName", next:"nodeId" }
         await setScene(node.scene);
         goTo(node.next || null);
 
@@ -189,7 +186,6 @@ clickZone.onclick = () => {
     goTo(currentScene === "floor" ? "greet_floor" : "greet");
 };
 
-// mouth animation
 setInterval(() => {
     switch (talkingState) {
         case "closed":     charMouth.src = `${currentMood.base}/${currentMood.mouthClosed}.png`; talkingState = "half_open";   break;
@@ -197,11 +193,10 @@ setInterval(() => {
         case "half_closed":charMouth.src = `${currentMood.base}/${currentMood.mouthHalf}.png`;   talkingState = "closed";      break;
         case "open":       charMouth.src = `${currentMood.base}/${currentMood.mouthFull}.png`;   talkingState = "half_closed"; break;
         case "end":        charMouth.src = `${currentMood.base}/${currentMood.mouthClosed}.png`; break;
-        case "idle_sleep": break; // mouth locked by idle system — do nothing
+        case "idle_sleep": break;
     }
 }, 100);
 
-// blink animation
 let blinkCountdown = Math.floor(6000 * Math.random()) + 6000;
 setInterval(() => {
     if (blinkLocked) { if (eyeOverride) applyEyeOverride(); return; }

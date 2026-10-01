@@ -1,6 +1,6 @@
-// Scene system — add new scenes here as { enter(), exit() }.
-// Call setScene("sceneName") from anywhere to transition.
-// setScene is async — awaitable, but callers don't need to await it.
+// Sistema de escenas — añade escenas nuevas aquí como { enter(), exit() }.
+// Llama a setScene("nombreEscena") desde cualquier lugar para hacer la transición.
+// setScene es async — se puede await, pero quien la llama no necesita hacerlo.
 
 const SCENES = {
 
@@ -48,9 +48,6 @@ const SCENES = {
 
 let currentScene = null;
 
-// ---------------------------------------------------------------------------
-// Perlin noise — single-file implementation (2D, based on Ken Perlin's improved)
-// ---------------------------------------------------------------------------
 const _perm = (() => {
     const p = [151,160,137,91,90,15,131,13,201,95,96,53,194,233,7,225,140,36,103,30,
         69,142,8,99,37,240,21,10,23,190,6,148,247,120,234,75,0,26,197,62,94,252,219,
@@ -88,26 +85,20 @@ function perlin2(x, y) {
     );
 }
 
-// fbm — fractal brownian motion, 4 octaves, gives the chunky-blob look
 function fbm(x, y) {
     let v = 0, a = 0.5, f = 1.0;
     for (let i = 0; i < 4; i++) {
         v += a * perlin2(x * f, y * f);
         f *= 2.1; a *= 0.5;
     }
-    return v; // roughly -1..1
+    return v;
 }
 
-// ---------------------------------------------------------------------------
-// Canvas wipe renderer
-// Noise map is precomputed once per transition at low res, then each animation
-// frame only does a fast threshold pass — no Perlin calls per frame.
-// ---------------------------------------------------------------------------
 const _wipeCtx = sceneWipe.getContext("2d");
-const WIPE_RES = 6; // 1 noise sample per 6px — fast enough, blobs still look good
+const WIPE_RES = 6;
 let _wipeRaf   = null;
 let _wipeSeed  = 0;
-let _noiseMap  = null; // Float32Array, precomputed
+let _noiseMap  = null;
 let _noiseW    = 0;
 let _noiseH    = 0;
 
@@ -120,20 +111,16 @@ function _setupCanvas() {
 _setupCanvas();
 window.addEventListener("resize", _setupCanvas);
 
-// Bake the noise map for the current seed — called once before each transition
 function _bakeNoise() {
     const scale = 0.012;
     _noiseMap = new Float32Array(_noiseW * _noiseH);
     for (let y = 0; y < _noiseH; y++) {
         for (let x = 0; x < _noiseW; x++) {
-            // remap fbm -1..1 → 0..1
             _noiseMap[y * _noiseW + x] = (fbm(x * scale + _wipeSeed, y * scale) + 1) * 0.5;
         }
     }
 }
 
-// Draw one frame: threshold pass over the precomputed noise map (very fast)
-// threshold 0 = fully transparent, 1 = fully black
 function _drawWipe(threshold) {
     const edge = 0;
     const half = edge * 0.1;
@@ -145,7 +132,7 @@ function _drawWipe(threshold) {
         const hi  = threshold + half;
         const a   = n < lo ? 255 : n > hi ? 0 : ((1 - (n - lo) / edge) * 255 + 0.5) | 0;
         const idx = i * 4;
-        d[idx + 3] = a; // r/g/b already 0 (black)
+        d[idx + 3] = a;
     }
     _wipeCtx.putImageData(img, 0, 0);
 }
@@ -154,13 +141,12 @@ function _clearWipe() {
     _wipeCtx.clearRect(0, 0, _noiseW, _noiseH);
 }
 
-// Animate threshold from→to over ms milliseconds
 function _animateWipe(from, to, ms) {
     return new Promise(resolve => {
         const start = performance.now();
         function tick(now) {
             let t = Math.min((now - start) / ms, 1);
-            t = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t; // smooth
+            t = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
             _drawWipe(from + (to - from) * t);
             if (t < 1) {
                 _wipeRaf = requestAnimationFrame(tick);
@@ -173,9 +159,6 @@ function _animateWipe(from, to, ms) {
     });
 }
 
-// ---------------------------------------------------------------------------
-// setScene
-// ---------------------------------------------------------------------------
 async function setScene(name, { instant = false, intro = false } = {}) {
     if (currentScene === name) return;
 
@@ -186,15 +169,14 @@ async function setScene(name, { instant = false, intro = false } = {}) {
         return;
     }
 
-    // intro: enter scene while still black, then reveal only
     if (intro || currentScene === null) {
         currentScene = name;
         if (SCENES[name]) SCENES[name].enter();
         _wipeSeed += 3.7;
         _bakeNoise();
-        _drawWipe(1); // start fully black
+        _drawWipe(1);
         sceneWipe.style.pointerEvents = "auto";
-        await new Promise(r => setTimeout(r, 20)); // brief pause before reveal
+        await new Promise(r => setTimeout(r, 20));
         await _animateWipe(1, 0, 3900);
         _clearWipe();
         sceneWipe.style.pointerEvents = "none";
@@ -203,21 +185,17 @@ async function setScene(name, { instant = false, intro = false } = {}) {
 
     sceneWipe.style.pointerEvents = "auto";
 
-    // bake noise map once for this transition, vary seed so pattern differs
     _wipeSeed += 3.7;
     _bakeNoise();
 
-    // cover: noise threshold 0 → 1 (black spreads in from noise patches)
     await _animateWipe(0, 1, 2400);
 
-    // swap scene while fully black
     if (currentScene && SCENES[currentScene]) SCENES[currentScene].exit();
     currentScene = name;
     if (SCENES[name]) SCENES[name].enter();
 
     await new Promise(r => setTimeout(r, 80));
 
-    // reveal: noise threshold 1 → 0 (black dries away)
     await _animateWipe(1, 0, 2400);
 
     _clearWipe();

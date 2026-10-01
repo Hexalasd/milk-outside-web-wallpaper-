@@ -1,6 +1,5 @@
-// skybox rotation, parallax drift, radio/ambience, interactive objects
+// Rotación del skybox, deriva de parallax, radio/ambiente, objetos interactivos
 
-// ambience
 ambienceAudio.volume = 0.25;
 ambienceAudio.play().catch(() => {});
 playerSfx.volume = 0.5;
@@ -23,7 +22,6 @@ const ambienceTracks = [
 ];
 let currentTrackIndex = 0;
 
-// returns the bounding rect of the rendered 16:9 background in screen space
 function getBgRect() {
     const vw = window.innerWidth, vh = window.innerHeight;
     const bgAspect = 16 / 9, winAspect = vw / vh;
@@ -36,7 +34,6 @@ function getBgRect() {
     }
 }
 
-// positions an element using bg-relative fractions: { el, x, y, w }
 function positionEl(el, x, y, w) {
     const { bgW, bgH, bgX, bgY } = getBgRect();
     el.style.left   = (bgX + bgW * x) + "px";
@@ -45,22 +42,18 @@ function positionEl(el, x, y, w) {
     el.style.height = "auto";
 }
 
-// radio position — fractions of the rendered 16:9 bg canvas
 const RADIO_X = 0.620;
 const RADIO_W = 0.070;
 const RADIO_Y = 0.289;
 
-// radio2 position — windowsill radio (centre-right of bg)
 const RADIO2_X = 0.3567;
 const RADIO2_W = 0.0403;
 const RADIO2_Y = 0.292;
 
-// radio3 position
 const RADIO3_X = 0.906;
 const RADIO3_W = 0.091;
 const RADIO3_Y = 0.4037;
 
-// bed position — fractions of the rendered 16:9 bg canvas
 const BED_X = 0.2855;
 const BED_W = 0.4285;
 const BED_Y = 0.788;
@@ -119,11 +112,10 @@ bed1.addEventListener("click", () => {
     goTo("bed_transition");
 });
 
-// laptop screen clock
 const CLOCK_SCREEN_X = 0.487;
 const CLOCK_SCREEN_Y = 0.28;
-const CLOCK_FONT     = 0.10; // font size as fraction of laptop width — lower = smaller
-const LAPTOP_ASPECT = 204 / 820; // naturalHeight/naturalWidth of laptop_hover.png
+const CLOCK_FONT     = 0.10;
+const LAPTOP_ASPECT = 204 / 820;
 
 function positionClock() {
     const laptopLeft = parseFloat(laptop1.style.left)  || 0;
@@ -137,9 +129,8 @@ function positionClock() {
     laptopClock.style.transform = "translateX(-50%)";
 }
 
-// laptop position — fractions of the rendered 16:9 bg canvas
 const LAPTOP_X = 0.3799;
-const LAPTOP_W = 0.0695;  // adjust width here
+const LAPTOP_W = 0.0695;
 const LAPTOP_Y = 0.51;
 
 function positionLaptop() {
@@ -148,7 +139,6 @@ function positionLaptop() {
 }
 positionLaptop();
 
-// laptop modes: 0 = small clock on screen, 1 = off, 2 = big clock
 let laptopMode = 0;
 
 function applyLaptopMode() {
@@ -183,7 +173,6 @@ applyLaptopMode();
 updateClock();
 setInterval(() => { updateClock(); positionClock(); }, 1000);
 
-// skybox rotation
 const SKYBOX_COUNT = 89;
 skybox.src = `resources/skybox/${Math.floor(SKYBOX_COUNT * Math.random()) + 1}.png`;
 
@@ -202,9 +191,8 @@ setInterval(() => {
     };
 }, 8000);
 
-// parallax + autonomous drift
 const PARALLAX = 0.015;
-const CHAR_PARALLAX = 0.002;  // much subtler than skybox
+const CHAR_PARALLAX = 0.002;
 const DRIFT_AMP = 2.8;
 const CHAR_DRIFT_AMP = 0.2;
 const DRIFT_SPEED = 0.00015;
